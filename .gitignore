@@ -1,0 +1,7 @@
+@"
+venv/
+__pycache__/
+*.pyc
+academic.db
+.env
+"@ | Out-File -Encoding ascii .gitignore
