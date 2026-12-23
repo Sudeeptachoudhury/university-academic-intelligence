@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academic Intelligence Platform</title><link rel="stylesheet" href="/static/style.css?v=10">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head>
+<body>
+<div id="auth" hidden><div class="authbox card"><div class="logo">🎓 <span>Acad<b>IQ</b></span></div><h2 id="authTitle">Welcome back</h2>
+ <input id="aEmail" type="email" placeholder="Email" autocomplete="username"><input id="aPass" type="password" placeholder="Password (min 8 characters)" autocomplete="current-password" style="margin-top:10px">
+ <button id="aGo" class="primary" style="width:100%">Log in</button><p class="msg" id="aMsg"></p><p class="msg"><a href="#" id="aSwap">New here? Create an account</a></p></div></div>
+<aside>
+ <div class="logo">🎓 <span>Acad<b>IQ</b></span></div>
+ <nav id="tabs">
+  <button data-t="dash">🏠 Dashboard</button><button data-t="marks">📝 Marks</button><button data-t="analysis">📊 Analysis</button><button data-t="weak">⚠️ Weak Topics</button>
+  <button data-t="plan">🗓️ Study Plan</button><button data-t="resources">📚 Resources</button><button data-t="practice">🎯 Practice</button><button data-t="cards">🃏 Flashcards</button><button data-t="exam">⏱️ Exam</button><button data-t="insights">💡 Insights</button>
+  <button data-t="setup">⚙️ Profile</button><button data-t="review" id="reviewTab" hidden>🛡️ Review</button></nav>
+ <div class="side-foot"><select id="switcher" title="Switch profile"></select><button id="theme">🌓 Theme</button><button id="logout">🚪 Log out</button><small id="meEmail" class="msg"></small></div>
+</aside>
+<main>
+ <section id="dash" hidden></section>
+ <section id="review" hidden><h2>Question review</h2><p class="msg">Only approved questions appear in tests and flashcards.</p><div class="card"><b>Hand-picked resources</b><p class="msg">Pin a video or notes page you've checked yourself. It replaces the automatic suggestion for that topic.</p>
+  <div class="grid"><input id="pnSub" placeholder="Subject (exact name)"><input id="pnTopic" placeholder="Topic (exact name)"><select id="pnKind" aria-label="Kind"><option value="video">Video</option><option value="notes">Notes</option></select><input id="pnTitle" placeholder="Title"><input id="pnUrl" placeholder="https://..."></div>
+  <button id="pnAdd" class="primary">Pin</button><div id="pnList"></div></div>
+  <div class="row"><h3>Waiting for review</h3><button id="approveDrafts">Approve all assistant drafts</button></div><div id="rvOut"></div></section>
+ <section id="setup" hidden><h2 id="setupTitle">Your academic profile</h2>
+  <p id="profileState" class="msg" role="status"></p>
+  <div id="existingProfile" class="card" hidden><b>Current subjects</b><div id="currentSubjects"></div>
+   <p class="msg">Subjects you add below go straight into this profile. To start a different profile, choose “＋ New profile” in the profile switcher.</p></div>
+  <div id="createProfile">
+  <div class="grid"><input id="name" placeholder="Name"><input id="uni" placeholder="University"><input id="branch" placeholder="Branch (e.g. CSE)"><input id="sem" type="number" min="1" max="12" placeholder="Semester">
+   <input id="target" type="number" min="1" max="100" placeholder="Target % (default 75)"><input id="exam" type="date" title="Exam date"></div>
+  <label>Subjects and topics, one subject per line: <code>Subject: topic1, topic2</code></label>
+  <textarea id="subjects" rows="7"></textarea>
+  <button id="sample" class="ghost">✨ Load CSE sample</button> <button id="save" class="primary">Create profile</button></div>
+  <details class="card" id="sylCard"><summary><b>📄 Add subjects from a syllabus</b></summary><p class="msg">Paste syllabus text or upload a PDF/TXT, then pick which detected subjects to add. Adding merges with what you already have — nothing is overwritten.</p>
+  <textarea id="syl" rows="4" placeholder="Paste syllabus text here"></textarea><input type="file" id="sylFile" accept=".pdf,.txt" aria-label="Syllabus file">
+  <span id="sylChosen" hidden><span id="sylFileName"></span> <button type="button" id="sylRemove" aria-label="Remove chosen syllabus file">✕ Remove file</button></span>
+  <button id="sylGo">Suggest topics</button><p id="sylMsg" class="msg" role="status"></p>
+  <div id="sylPicker" hidden><div id="sylList" class="pick-grid"></div>
+  <button type="button" id="sylAddSelected" class="primary">Add selected subjects</button>
+  <button type="button" id="sylAddAll">Add all</button></div></details>
+  <details class="card" id="popCard"><summary><b>🎓 Add popular CSE subjects</b></summary><p class="msg">Tick the subjects you study. Topics are added for you, duplicates are skipped, and 🎯 means built-in practice questions exist.</p>
+  <div id="popList" class="pick-grid"><p class="msg">Loading popular subjects…</p></div>
+  <button type="button" id="popAddSelected" class="primary">Add selected subjects</button>
+  <p id="popMsg" class="msg" role="status"></p></details></section>
+ <section id="marks" hidden><h2>Record a test</h2>
+  <div class="grid"><select id="mSub"></select><select id="mTopic"></select><input id="mTest" placeholder="Test name (e.g. Mid-sem)"><input id="mScore" type="number" placeholder="Score"><input id="mMax" type="number" placeholder="Max" value="100"></div>
+  <button id="addMark" class="primary">＋ Add marks</button> <a id="exportLink" class="btn ghost" href="#">⬇ Export CSV</a>
+  <h3>History</h3><div id="markList"></div></section>
+ <section id="analysis" hidden><h2>Performance analysis</h2>
+  <div class="two"><div class="card"><h3>Skill radar</h3><canvas id="radar"></canvas></div><div class="card"><h3>Score trend</h3><canvas id="trend"></canvas></div></div>
+  <h3>Topic heatmap</h3><div id="heat" class="heat"></div><div id="aOut"></div></section>
+ <section id="weak" hidden><h2>Weak topics tracker</h2><p class="msg">Every topic you've ever struggled with stays here, with how far you've come. Your study roadmap adapts to this progress.</p>
+  <div id="wOut"></div><h3>History</h3><div class="card"><canvas id="hist" height="90"></canvas></div><div id="hList"></div></section>
+ <section id="cards" hidden><h2>Flashcards</h2><p class="msg">About 70% of each deck comes from your weak topics, the rest from stronger ones to keep them fresh. Cards you know come back less often.</p>
+  <div class="grid"><select id="cSub"></select><select id="cTopic"></select><select id="cN"><option>10</option><option>15</option><option>25</option></select></div>
+  <button id="startCards" class="primary">Start deck</button><div id="cOut"></div></section>
+ <section id="exam" hidden><h2>Exam simulator</h2><p class="msg">A timed, full-length test with negative marking. Your result is saved to your marks and weak-topic tracker.</p>
+  <div id="exCfg"><div class="grid"><select id="eSub"></select><select id="eN"><option value="10">10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option></select>
+  <select id="eMin"><option value="10">10 minutes</option><option value="20" selected>20 minutes</option><option value="40">40 minutes</option><option value="60">60 minutes</option></select>
+  <select id="eNeg"><option value="0">No negative marking</option><option value="0.25" selected>-0.25 per wrong</option><option value="0.33">-0.33 per wrong</option><option value="1">-1 per wrong</option></select></div>
+  <button id="exStart" class="primary">Start exam</button></div><div id="exOut"></div></section>
+ <section id="insights" hidden><h2>Insights</h2><p class="msg">Patterns in how you answer. Stats appear once there are at least 5 answers in a group.</p><div id="inOut"></div></section>
+ <section id="plan" hidden><h2>Weekly study plan</h2>
+  <label>Hours per week <input id="hours" type="number" value="14" style="width:90px"></label> <button id="genPlan" class="primary">Generate plan</button><div id="pOut"></div></section>
+ <section id="resources" hidden><h2>Your learning plan</h2><p class="msg">No decisions needed: follow the numbered steps. Each is our single best pick for that topic.</p>
+  <div class="seg"><button class="on" data-r="now">🔥 Do this now</button><button data-r="paths">🧭 Learning paths</button></div><div id="rOut"></div></section>
+ <section id="practice" hidden><h2>Practice test</h2><p class="msg">Questions come only from the verified bank. Results update your analysis and XP.</p>
+  <div class="grid"><select id="pSub"></select><select id="pTopic"></select><select id="pN"><option value="5">5 questions</option><option value="8" selected>8 questions</option><option value="12">12 questions</option><option value="20">20 questions</option></select></div><button id="startTest" class="primary">Start test</button><div id="qOut"></div></section>
+</main><div id="toast"></div><script src="/static/app.js?v=10"></script></body></html>

@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy
+alembic
+pyjwt
+pandas
+scikit-learn
+psycopg2-binary   # PostgreSQL driver (MySQL: use pymysql instead)
+pypdf
+python-multipart
+httpx
