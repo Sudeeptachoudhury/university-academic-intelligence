@@ -99,6 +99,7 @@ export default function App() {
               ))}
             </select>
           ) : null}
+          <a className="button-link" href="/static/index.html">Full app / Take tests →</a>
           <span className="muted small">{email}</span>
           <button type="button" className="ghost" onClick={logout}>Log out</button>
         </div>
@@ -193,6 +194,12 @@ function AuthScreen({ onAuthed }: { onAuthed: (token: string, email: string) => 
           >
             {mode === "login" ? "Create an account" : "Log in"}
           </button>
+        </p>
+        <p>
+          <a className="button-link" href="/static/index.html">Full app / Take tests →</a>
+        </p>
+        <p className="muted small">
+          Practice tests, exam simulator, flashcards, My notes, syllabus import and popular CSE subjects are in the full app. Use the same email and password there.
         </p>
         <p className="muted small">
           Reviewing the demo? Create an account, then choose “Load demo profile” — sample marks
