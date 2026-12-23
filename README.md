@@ -1,6 +1,5 @@
 # University Academic Intelligence Platform
 
-<<<<<<< HEAD
 Full-stack academic analytics: **React + TypeScript (Vite)** frontend, **FastAPI** backend,
 SQLAlchemy (SQLite locally, PostgreSQL/Neon in production), Pandas analytics and a
 scikit-learn regression model for weak-topic detection and next-score prediction.
@@ -233,7 +232,6 @@ Sign up on the first screen. Every API call needs the login token, and each user
 - **Assistant-drafted questions**: 60 extra DBMS questions (20 per topic) load as unapproved drafts. Read them, then approve on the Review tab ("Approve all assistant drafts" is there for convenience, skim first).
 - **Accessibility**: status shown with symbols as well as colour, field labels, focus outlines, reduced-motion support, flashcard keyboard shortcuts (Space flips, 1 or Left = again, 2 or Right = got it).
 - Database change shipped as Alembic migration `0002`.
-=======
 A full-stack academic analytics web app. Enter your university, branch, semester and subjects, record test marks, and the platform finds your weak topics, predicts your next score, builds a weekly study plan, recommends resources and gives you practice tests.
 
 **Tech stack:** Python, FastAPI, SQLAlchemy, SQLite (PostgreSQL/MySQL supported), Pandas, scikit-learn, HTML/CSS, JavaScript, Chart.js
@@ -323,4 +321,3 @@ See `/docs` for the full list.
 - Importing marks from CSV
 - A larger verified question bank
 - Cloud deployment
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
