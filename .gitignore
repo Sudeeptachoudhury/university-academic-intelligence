@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 __pycache__/
 *.db
 .secret_key
@@ -7,3 +8,12 @@ venv/
 .pytest_cache/
 node_modules/
 frontend/dist/
+=======
+@"
+venv/
+__pycache__/
+*.pyc
+academic.db
+.env
+"@ | Out-File -Encoding ascii .gitignore
+>>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1

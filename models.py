@@ -1,12 +1,18 @@
 import os
+<<<<<<< HEAD
 from datetime import date, datetime
 from sqlalchemy import DateTime, UniqueConstraint, create_engine, inspect, text, Column, Integer, String, Float, Date, ForeignKey, Boolean, Text
+=======
+from datetime import date
+from sqlalchemy import create_engine, Column, Integer, String, Float, Date, ForeignKey, Boolean, Text
+>>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
 from sqlalchemy.orm import declarative_base, relationship, sessionmaker
 
 # SQLite by default (zero setup). Switch DB with an env var, e.g.
 #   postgresql+psycopg2://user:pass@localhost/academic
 #   mysql+pymysql://user:pass@localhost/academic
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./academic.db")
+<<<<<<< HEAD
 # Hosted Postgres (Neon/Render) hands out postgres:// or postgresql:// URLs;
 # SQLAlchemy needs the driver-qualified form.
 if DATABASE_URL.startswith("postgres://"):
@@ -18,10 +24,14 @@ engine = create_engine(
     connect_args={"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {},
     pool_pre_ping=not DATABASE_URL.startswith("sqlite"),
 )
+=======
+engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {})
+>>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
 Base = declarative_base()
 
 
+<<<<<<< HEAD
 class User(Base):
     __tablename__ = "users"
     id = Column(Integer, primary_key=True)
@@ -31,6 +41,8 @@ class User(Base):
     created_at = Column(Date, default=date.today)
 
 
+=======
+>>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
 class Student(Base):
     __tablename__ = "students"
     id = Column(Integer, primary_key=True)
@@ -38,9 +50,12 @@ class Student(Base):
     university = Column(String(150), nullable=False)
     branch = Column(String(100), nullable=False)
     semester = Column(Integer, nullable=False)
+<<<<<<< HEAD
     target_pct = Column(Float, default=75)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=True, index=True)
     exam_date = Column(Date, nullable=True)
+=======
+>>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
     subjects = relationship("Subject", back_populates="student", cascade="all, delete-orphan")
 
 
@@ -85,6 +100,7 @@ class Question(Base):
     answer = Column(String(1), nullable=False)
     explanation = Column(Text)
     verified = Column(Boolean, default=False)
+<<<<<<< HEAD
     qtype = Column(String(10), default="mcq")      # mcq | blank | match
     difficulty = Column(Integer, default=3)        # 1 (very easy) .. 5 (expert)
     extra = Column(Text)                           # JSON: blank answers / match pairs
@@ -213,3 +229,5 @@ def migrate_schema(engine, Base):
                     c.execute(text(f"ALTER TABLE {t.name} ADD COLUMN {col.name} {col.type.compile(engine.dialect)}"))
         if insp.has_table("students"):
             c.execute(text("UPDATE students SET target_pct = 75 WHERE target_pct IS NULL"))
+=======
+>>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1

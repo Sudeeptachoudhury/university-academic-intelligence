@@ -34,13 +34,21 @@ def analyze(df, student):
     for s in student.subjects:
         d = df[df.subject == s.name].sort_values(["date", "id"])
         if d.empty:
+<<<<<<< HEAD
             subjects.append({"id": s.id, "name": s.name, "avg": None, "tests": 0, "slope": 0, "predicted": None, "band": "untested", "history": []})
+=======
+            subjects.append({"id": s.id, "name": s.name, "avg": None, "tests": 0, "slope": 0, "predicted": None, "band": "untested"})
+>>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
         else:
             slope, pred = trend(d.pct.tolist())
             avg = float(d.pct.mean())
             subjects.append({"id": s.id, "name": s.name, "avg": round(avg, 1), "tests": len(d),
+<<<<<<< HEAD
                              "slope": round(slope, 1), "predicted": round(pred, 1), "band": band(avg),
                              "history": [round(x, 1) for x in d.pct.tolist()]})
+=======
+                             "slope": round(slope, 1), "predicted": round(pred, 1), "band": band(avg)})
+>>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
         for t in s.topics:
             td = df[(df.subject == s.name) & (df.topic == t.name)]
             avg = None if td.empty else round(float(td.pct.mean()), 1)
@@ -54,6 +62,7 @@ def analyze(df, student):
             "weak_topics": [f'{t["subject"]} - {t["topic"]}' for t in topics if t["band"] == "weak"]}
 
 
+<<<<<<< HEAD
 def study_plan(analysis, weekly_hours, overview=None):
     """Adaptive roadmap: hours follow the remaining gap; improving topics get less, recovered ones get short revision slots."""
     ov = {(o["subject"], o["topic"]): o for o in (overview or [])}
@@ -77,9 +86,28 @@ def study_plan(analysis, weekly_hours, overview=None):
     total = sum(w for _, w, _, _ in weights)
     sessions = [{"subject": t["subject"], "topic": t["topic"], "priority": t["band"], "focus": f, "note": n,
                  "hours": max(0.5, round(weekly_hours * w / total * 2) / 2)} for t, w, f, n in weights]
+=======
+def study_plan(analysis, weekly_hours):
+    weights = []
+    for t in analysis["topics"]:
+        if t["band"] == "weak": w = 100 - t["avg"]
+        elif t["band"] == "moderate": w = (100 - t["avg"]) * 0.6
+        elif t["band"] == "untested": w = 30
+        else: continue
+        weights.append((t, w))
+    if not weights:
+        return {"weekly_hours": weekly_hours, "sessions": [], "schedule": {}, "note": "All topics are strong. Keep revising with practice tests."}
+    total = sum(w for _, w in weights)
+    sessions = [{"subject": t["subject"], "topic": t["topic"], "priority": t["band"],
+                 "hours": max(0.5, round(weekly_hours * w / total * 2) / 2)} for t, w in weights]
+>>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
     days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
     schedule = {d: [] for d in days}
     for i, s in enumerate(sessions):
         schedule[days[i % 6]].append(s)
+<<<<<<< HEAD
     schedule["Sun"] = [{"subject": "All", "topic": "Mixed practice test + flashcards", "priority": "review", "focus": "revise", "note": "", "hours": 1.0}]
+=======
+    schedule["Sun"] = [{"subject": "All", "topic": "Practice test + revision of the week", "priority": "review", "hours": 1.0}]
+>>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
     return {"weekly_hours": weekly_hours, "sessions": sessions, "schedule": schedule}
