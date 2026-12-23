@@ -1,7 +1,6 @@
 fastapi
 uvicorn
 sqlalchemy
-<<<<<<< HEAD
 alembic
 pyjwt
 pandas
@@ -10,8 +9,3 @@ psycopg2-binary   # PostgreSQL driver (MySQL: use pymysql instead)
 pypdf
 python-multipart
 httpx
-=======
-pandas
-scikit-learn
-# For PostgreSQL: psycopg2-binary   | For MySQL: pymysql
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1

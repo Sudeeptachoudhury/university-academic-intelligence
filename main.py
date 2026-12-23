@@ -1,17 +1,12 @@
 import random
 import urllib.parse as up
-<<<<<<< HEAD
 import csv, io
 from datetime import date, timedelta
-=======
-from datetime import date
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
 from typing import Dict, List, Optional
 
 import os
 from datetime import timedelta
 from fastapi import Depends, FastAPI, HTTPException, Response
-<<<<<<< HEAD
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
@@ -37,18 +32,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 init_db()  # Alembic migrations
-=======
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
-
-from analytics import analyze, marks_df, study_plan
-from models import Base, Mark, Question, SessionLocal, Student, Subject, Topic, engine
-from seed import CATALOG, seed_questions
-
-app = FastAPI(title="University Academic Intelligence Platform")
-Base.metadata.create_all(engine)
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
 with SessionLocal() as _db:
     seed_questions(_db)
 
@@ -62,17 +45,12 @@ def get_db():
 
 
 class SubjectIn(BaseModel):
-<<<<<<< HEAD
     name: str = Field(min_length=1, max_length=150)
     topics: List[str] = Field(default=[], max_length=60)
 
 
 class AddSubjectsIn(BaseModel):
     subjects: List[SubjectIn] = Field(min_length=1, max_length=50)
-=======
-    name: str = Field(min_length=1)
-    topics: List[str] = []
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
 
 
 class StudentIn(BaseModel):
@@ -80,11 +58,8 @@ class StudentIn(BaseModel):
     university: str = Field(min_length=1)
     branch: str = Field(min_length=1)
     semester: int = Field(ge=1, le=12)
-<<<<<<< HEAD
     target_pct: float = Field(default=75, ge=1, le=100)
     exam_date: Optional[date] = None
-=======
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
     subjects: List[SubjectIn] = Field(min_length=1)
 
 
@@ -95,10 +70,7 @@ class MarkIn(BaseModel):
     test_name: str = Field(min_length=1)
     score: float = Field(ge=0)
     max_score: float = Field(gt=0)
-<<<<<<< HEAD
     taken_on: Optional[date] = None  # defaults to today; lets users backfill older tests
-=======
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
 
 
 class SubmitIn(BaseModel):
@@ -108,14 +80,7 @@ class SubmitIn(BaseModel):
 
 
 def get_student(db, sid):
-<<<<<<< HEAD
     return owned_student(db, sid)  # only the logged-in owner may read or change a profile
-=======
-    s = db.get(Student, sid)
-    if not s:
-        raise HTTPException(404, "Student not found")
-    return s
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
 
 
 @app.get("/api/catalog")
@@ -123,7 +88,6 @@ def catalog():
     return {s: list(t.keys()) for s, t in CATALOG.items()}
 
 
-<<<<<<< HEAD
 @app.get("/api/popular-subjects")
 def popular_cse_subjects():
     """Popular CSE subjects for one-click adding (login required, like other /api routes)."""
@@ -133,11 +97,6 @@ def popular_cse_subjects():
 @app.post("/api/student")
 def create_student(p: StudentIn, db=Depends(get_db)):
     st = Student(name=p.name, university=p.university, branch=p.branch, semester=p.semester, target_pct=p.target_pct, exam_date=p.exam_date, user_id=CURRENT_USER.get())
-=======
-@app.post("/api/student")
-def create_student(p: StudentIn, db=Depends(get_db)):
-    st = Student(name=p.name, university=p.university, branch=p.branch, semester=p.semester)
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
     for sub in p.subjects:
         st.subjects.append(Subject(name=sub.name, topics=[Topic(name=t) for t in sub.topics if t.strip()]))
     db.add(st); db.commit()
@@ -146,10 +105,7 @@ def create_student(p: StudentIn, db=Depends(get_db)):
 
 def get_student_out(st):
     return {"id": st.id, "name": st.name, "university": st.university, "branch": st.branch, "semester": st.semester,
-<<<<<<< HEAD
             "target_pct": st.target_pct, "exam_date": str(st.exam_date) if st.exam_date else None,
-=======
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
             "subjects": [{"id": s.id, "name": s.name, "topics": [{"id": t.id, "name": t.name} for t in s.topics]} for s in st.subjects]}
 
 
@@ -158,7 +114,6 @@ def read_student(sid: int, db=Depends(get_db)):
     return get_student_out(get_student(db, sid))
 
 
-<<<<<<< HEAD
 @app.post("/api/student/{sid}/subjects")
 def add_subjects(sid: int, p: AddSubjectsIn, db=Depends(get_db)):
     """Merge subjects/topics into an existing profile (owner only).
@@ -204,38 +159,26 @@ def add_subjects(sid: int, p: AddSubjectsIn, db=Depends(get_db)):
             "skipped_topics": skipped_topics}
 
 
-=======
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
 @app.post("/api/marks")
 def add_mark(p: MarkIn, db=Depends(get_db)):
     if p.score > p.max_score:
         raise HTTPException(422, "Score cannot exceed max score")
-<<<<<<< HEAD
     if p.taken_on and p.taken_on > date.today():
         raise HTTPException(422, "Test date cannot be in the future")
-=======
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
     st = get_student(db, p.student_id)
     sub = next((s for s in st.subjects if s.id == p.subject_id), None)
     if not sub:
         raise HTTPException(422, "Subject does not belong to this student")
     if p.topic_id and p.topic_id not in [t.id for t in sub.topics]:
         raise HTTPException(422, "Topic does not belong to this subject")
-<<<<<<< HEAD
     db.add(Mark(**p.model_dump(exclude={"taken_on"}), taken_on=p.taken_on or date.today())); db.commit()
     refresh_progress(db, st)
-=======
-    db.add(Mark(**p.model_dump(), taken_on=date.today())); db.commit()
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
     return {"ok": True}
 
 
 @app.get("/api/student/{sid}/marks")
 def list_marks(sid: int, db=Depends(get_db)):
-<<<<<<< HEAD
     get_student(db, sid)
-=======
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
     df = marks_df(db, sid)
     return [{**r, "date": str(r["date"]), "pct": round(r["pct"], 1)} for r in df.sort_values("id", ascending=False).to_dict("records")]
 
@@ -247,17 +190,12 @@ def analysis(sid: int, db=Depends(get_db)):
 
 @app.get("/api/student/{sid}/plan")
 def plan(sid: int, hours: float = 14, db=Depends(get_db)):
-<<<<<<< HEAD
     st = get_student(db, sid); an = analyze(marks_df(db, sid), st)
     return study_plan(an, hours, weak_overview(db, st, an))
-=======
-    return study_plan(analyze(marks_df(db, sid), get_student(db, sid)), hours)
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
 
 
 @app.get("/api/student/{sid}/resources")
 def resources(sid: int, db=Depends(get_db)):
-<<<<<<< HEAD
     st = get_student(db, sid)
     a = analyze(marks_df(db, sid), st)
     pins = {(p.kind, p.subject_name.lower(), p.topic_name.lower()): p for p in db.query(Pin)}
@@ -265,62 +203,6 @@ def resources(sid: int, db=Depends(get_db)):
             "paths": [{"subject": s.name, "path": subject_path(s.name)} for s in st.subjects]}
 
 
-=======
-    a = analyze(marks_df(db, sid), get_student(db, sid))
-    q = up.quote_plus
-    out = []
-    for t in a["topics"]:
-        if t["band"] == "strong":
-            continue
-        level = "basics explained" if t["band"] in ("weak", "untested") else "solved problems"
-        key = f'{t["topic"]} {t["subject"]}'
-        out.append({"subject": t["subject"], "topic": t["topic"], "band": t["band"], "links": [
-            {"title": f'Video: {t["topic"]} ({level})', "kind": "video", "url": f"https://www.youtube.com/results?search_query={q(key + ' ' + level)}"},
-            {"title": f'Notes: {t["topic"]}', "kind": "article", "url": f"https://www.google.com/search?q={q('site:geeksforgeeks.org ' + key)}"},
-            {"title": f'NPTEL lectures: {t["subject"]}', "kind": "course", "url": f"https://www.youtube.com/results?search_query={q('NPTEL ' + t['subject'])}"}]})
-    return out
-
-
-@app.get("/api/practice/{sid}/{subject_id}")
-def practice(sid: int, subject_id: int, topic_id: Optional[int] = None, n: int = 5, db=Depends(get_db)):
-    st = get_student(db, sid)
-    sub = next((s for s in st.subjects if s.id == subject_id), None)
-    if not sub:
-        raise HTTPException(404, "Subject not found")
-    q = db.query(Question).filter(Question.subject_name == sub.name, Question.verified.is_(True))
-    if topic_id:
-        topic = next((t for t in sub.topics if t.id == topic_id), None)
-        q = q.filter(Question.topic_name == (topic.name if topic else ""))
-    rows = q.all()
-    random.shuffle(rows)
-    return [{"id": r.id, "topic": r.topic_name, "text": r.text,
-             "options": {"A": r.option_a, "B": r.option_b, "C": r.option_c, "D": r.option_d}} for r in rows[:n]]
-
-
-@app.post("/api/practice/submit")
-def submit(p: SubmitIn, db=Depends(get_db)):
-    st = get_student(db, p.student_id)
-    sub = next((s for s in st.subjects if s.id == p.subject_id), None)
-    if not sub:
-        raise HTTPException(404, "Subject not found")
-    qs = db.query(Question).filter(Question.id.in_(list(p.answers)), Question.verified.is_(True)).all()
-    review, per_topic = [], {}
-    for q in qs:
-        ok = p.answers[q.id].upper() == q.answer
-        c, n = per_topic.get(q.topic_name, (0, 0))
-        per_topic[q.topic_name] = (c + ok, n + 1)
-        review.append({"id": q.id, "text": q.text, "your": p.answers[q.id].upper(), "correct": q.answer, "is_correct": ok, "explanation": q.explanation})
-    tmap = {t.name: t.id for t in sub.topics}
-    for tname, (c, n) in per_topic.items():  # feed results back into analytics
-        db.add(Mark(student_id=st.id, subject_id=sub.id, topic_id=tmap.get(tname), test_name="Practice Test",
-                    score=c, max_score=n, taken_on=date.today()))
-    db.commit()
-    score = sum(r["is_correct"] for r in review)
-    return {"score": score, "total": len(review), "review": review}
-
-
-ADMIN_KEY = os.getenv("ADMIN_KEY", "admin123")  # required to mark questions as verified
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
 
 
 class QuestionIn(BaseModel):
@@ -349,10 +231,7 @@ def summary(sid: int, db=Depends(get_db)):
 
 @app.delete("/api/marks/{mark_id}")
 def delete_mark(mark_id: int, student_id: int, db=Depends(get_db)):
-<<<<<<< HEAD
     get_student(db, student_id)
-=======
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
     m = db.get(Mark, mark_id)
     if not m or m.student_id != student_id:
         raise HTTPException(404, "Mark not found")
@@ -362,10 +241,7 @@ def delete_mark(mark_id: int, student_id: int, db=Depends(get_db)):
 
 @app.get("/api/student/{sid}/export.csv")
 def export_csv(sid: int, db=Depends(get_db)):
-<<<<<<< HEAD
     get_student(db, sid)
-=======
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
     df = marks_df(db, sid).drop(columns=["id"])
     return Response(df.to_csv(index=False), media_type="text/csv", headers={"Content-Disposition": "attachment; filename=marks.csv"})
 
@@ -384,13 +260,7 @@ def list_questions(subject_name: str, db=Depends(get_db)):
 
 
 @app.post("/api/questions/{qid}/verify")
-<<<<<<< HEAD
 def verify_question(qid: int, db=Depends(get_db), admin=Depends(admin_user)):
-=======
-def verify_question(qid: int, key: str, db=Depends(get_db)):
-    if key != ADMIN_KEY:
-        raise HTTPException(403, "Invalid admin key")
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
     q = db.get(Question, qid)
     if not q:
         raise HTTPException(404, "Question not found")
@@ -398,7 +268,6 @@ def verify_question(qid: int, key: str, db=Depends(get_db)):
     return {"ok": True}
 
 
-<<<<<<< HEAD
 class StudyIn(BaseModel):
     student_id: int
     subject_name: str
@@ -507,16 +376,9 @@ app.mount("/static", StaticFiles(directory="static"), name="static")  # legacy v
 _FRONTEND_DIST = Path(__file__).parent / "frontend" / "dist"
 if (_FRONTEND_DIST / "assets").is_dir():
     app.mount("/assets", StaticFiles(directory=_FRONTEND_DIST / "assets"), name="frontend-assets")
-=======
-app.mount("/static", StaticFiles(directory="static"), name="static")
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
 
 
 @app.get("/")
 def index():
-<<<<<<< HEAD
     built = _FRONTEND_DIST / "index.html"
     return FileResponse(built if built.is_file() else "static/index.html")
-=======
-    return FileResponse("static/index.html")
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1

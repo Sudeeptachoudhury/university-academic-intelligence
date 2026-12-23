@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<<<<<<< HEAD
 <title>Academic Intelligence Platform</title><link rel="stylesheet" href="/static/style.css?v=10">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head>
 <body>
@@ -67,63 +66,3 @@
  <section id="practice" hidden><h2>Practice test</h2><p class="msg">Questions come only from the verified bank. Results update your analysis and XP.</p>
   <div class="grid"><select id="pSub"></select><select id="pTopic"></select><select id="pN"><option value="5">5 questions</option><option value="8" selected>8 questions</option><option value="12">12 questions</option><option value="20">20 questions</option></select></div><button id="startTest" class="primary">Start test</button><div id="qOut"></div></section>
 </main><div id="toast"></div><script src="/static/app.js?v=10"></script></body></html>
-=======
-<title>Academic Intelligence Platform</title>
-<link rel="stylesheet" href="/static/style.css">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script></head>
-<body><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-<div class="app">
-<aside><div class="logo">🎓<span>Academic<br>Intelligence</span></div>
- <nav id="tabs">
-  <button data-t="dashboard">🏠 Dashboard</button><button data-t="marks">📝 Marks</button><button data-t="analysis">📊 Analysis</button>
-  <button data-t="plan">🗓️ Study Plan</button><button data-t="resources">📚 Resources</button><button data-t="practice">🧠 Practice</button>
-  <button data-t="bank">🗂️ Question Bank</button><button data-t="setup" class="on">⚙️ Profile</button></nav>
- <div class="side-foot"><button id="theme" class="ghost">🌗 Theme</button><button id="logout" class="ghost">↩ Switch profile</button></div></aside>
-<main>
-<section id="setup"><h2>Create your profile</h2><p class="sub">Tell us where you study and what you take. We'll do the rest.</p>
- <div class="grid"><input id="name" placeholder="Name"><input id="uni" placeholder="University">
- <input id="branch" placeholder="Branch (e.g. CSE)"><input id="sem" type="number" min="1" max="12" placeholder="Semester"></div>
- <label>Subjects and topics, one subject per line: <code>Subject: topic1, topic2</code></label>
- <textarea id="subjects" rows="7"></textarea>
- <button id="sample">✨ Load sample (CSE)</button> <button id="save" class="primary">Create profile →</button><p id="setupMsg" class="msg"></p></section>
-
-<section id="dashboard" hidden>
- <div class="hero"><div><h2 id="hi"></h2><p id="focus" class="sub"></p></div>
-  <div class="level"><b id="lvl"></b><div class="bar"><i id="xpbar"></i></div><small id="xptxt"></small></div></div>
- <div class="stats">
-  <div class="stat s1"><div class="ring" id="ring"><span id="ringv">–</span></div><small>Overall average</small></div>
-  <div class="stat s2"><b id="stTests">0</b><small>📝 Tests taken</small></div>
-  <div class="stat s3"><b id="stStreak">0</b><small>🔥 Day streak</small></div>
-  <div class="stat s4"><b id="stWeak">0</b><small>⚠️ Weak topics</small></div></div>
- <div class="card"><div class="row"><b>🎯 Target</b><input id="target" type="number" min="1" max="100" value="75" style="width:90px"><span id="goalTxt" class="sub"></span></div>
-  <div class="bar big"><i id="goalbar"></i></div></div>
- <div class="card"><h3>Progress over time</h3><canvas id="lineChart" height="90"></canvas></div></section>
-
-<section id="marks" hidden><h2>Record a test</h2>
- <div class="grid"><select id="mSub"></select><select id="mTopic"></select><input id="mTest" placeholder="Test name (e.g. Mid-sem)">
- <input id="mScore" type="number" placeholder="Score"><input id="mMax" type="number" placeholder="Max score" value="100"></div>
- <button id="addMark" class="primary">Add marks</button> <a id="exp" class="btn" href="#">⬇ Export CSV</a><p id="markMsg" class="msg"></p>
- <h3>History</h3><div id="markList"></div></section>
-
-<section id="analysis" hidden><h2>Performance analysis</h2>
- <div class="two"><div class="card"><h3>Subjects: average vs predicted</h3><canvas id="chart"></canvas></div><div class="card"><h3>Strength radar</h3><canvas id="radar"></canvas></div></div>
- <div id="aOut"></div></section>
-
-<section id="plan" hidden><h2>Weekly study plan</h2>
- <label>Hours per week <input id="hours" type="number" value="14" style="width:90px"></label> <button id="genPlan" class="primary">Generate plan</button>
- <div id="planProg" class="card" hidden><b>Week progress</b> <span id="planTxt" class="sub"></span><div class="bar big"><i id="planbar"></i></div></div><div id="pOut"></div></section>
-
-<section id="resources" hidden><h2>Recommended resources</h2><div id="rOut"></div></section>
-
-<section id="practice" hidden><h2>Practice test</h2><p class="sub">Only verified questions. Results update your analysis automatically.</p>
- <div class="grid"><select id="pSub"></select><select id="pTopic"></select><select id="pN"><option>5</option><option>10</option></select></div>
- <button id="startTest" class="primary">Start test ▶</button><div id="qOut"></div></section>
-
-<section id="bank" hidden><h2>Question bank</h2><p class="sub">Contribute questions. They are served in tests only after verification.</p>
- <div class="grid"><select id="bSub"></select><input id="bTopic" placeholder="Topic name (exact)"></div>
- <textarea id="bText" rows="2" placeholder="Question"></textarea>
- <div class="grid"><input id="bA" placeholder="Option A"><input id="bB" placeholder="Option B"><input id="bC" placeholder="Option C"><input id="bD" placeholder="Option D">
- <select id="bAns"><option>A</option><option>B</option><option>C</option><option>D</option></select><input id="bEx" placeholder="Explanation"></div>
- <button id="addQ" class="primary">Submit for verification</button><p id="bMsg" class="msg"></p><div id="bList"></div></section>
-</main></div><div id="toast"></div><script src="/static/app.js"></script></body></html>
->>>>>>> 851f9822e7d66525a2bb733c826750e2d6bb98b1
